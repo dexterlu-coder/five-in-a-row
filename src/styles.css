@@ -1,0 +1,349 @@
+/* 五子棋游戏样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Microsoft YaHei', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 头部样式 */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: #4a5568;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-size: 1.2rem;
+}
+
+.current-player {
+  font-weight: bold;
+  color: #e53e3e;
+  transition: color 0.3s ease;
+}
+
+.game-status {
+  font-weight: bold;
+  color: #38a169;
+}
+
+/* 游戏主体容器 */
+.game-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  flex-grow: 1;
+}
+
+/* 棋盘容器 */
+.board-container {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 棋盘样式 */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(15, 35px);
+  grid-template-rows: repeat(15, 35px);
+  gap: 0;
+  background: #deb887; /* 棋盘背景色 */
+  padding: 0;
+  border: 3px solid #8b7355;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 棋盘格子 */
+.cell {
+  background: #f5deb3; /* 更浅的木纹色，增强对比度 */
+  border-right: 2px solid #8b7355; /* 加粗边框，增强可见性 */
+  border-bottom: 2px solid #8b7355;
+  border-top: 1px solid #a08c5f; /* 添加上边框 */
+  border-left: 1px solid #a08c5f; /* 添加左边框 */
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* 右边和下边的格子不显示边框 */
+.cell:nth-child(15n) {
+  border-right: none;
+}
+
+.cell:nth-last-child(-n+15) {
+  border-bottom: none;
+}
+
+.cell:hover {
+  background: #f0e68c;
+}
+
+/* 棋子样式 */
+.piece {
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  animation: placePiece 0.3s ease-out;
+}
+
+/* 棋子放置动画 */
+@keyframes placePiece {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* 黑棋样式 */
+.piece.black {
+  background: radial-gradient(circle at 30% 30%, #4a4a4a, #000000);
+  border: 2px solid #000;
+}
+
+/* 白棋样式 */
+.piece.white {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0);
+  border: 2px solid #808080;
+}
+
+/* 控制面板 */
+.controls {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 200px;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  transform: translateY(-2px);
+}
+
+/* 比分面板 */
+.score-board {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+}
+
+.score-board h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #4a5568;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.score-item:last-child {
+  border-bottom: none;
+}
+
+.player-name {
+  font-weight: bold;
+  color: #718096;
+}
+
+#blackScore, #whiteScore {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2d3748;
+}
+
+/* 底部样式 */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+/* 模态框样式 */
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  width: 90%;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+#winnerMessage {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #4a5568;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls {
+    order: 2;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(15, 25px);
+    grid-template-rows: repeat(15, 25px);
+  }
+}
+
+@media (max-width: 640px) {
+  .game-board {
+    grid-template-columns: repeat(15, 18px);
+    grid-template-rows: repeat(15, 18px);
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

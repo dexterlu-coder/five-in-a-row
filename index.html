@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>五子棋游戏</h1>
+            <div class="game-info">
+                <div class="current-player">
+                    当前玩家: <span id="currentPlayer">黑棋</span>
+                </div>
+                <div class="game-status" id="gameStatus">游戏进行中</div>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <div class="board-container">
+                <div id="gameBoard" class="game-board"></div>
+            </div>
+
+            <div class="controls">
+                <button id="resetBtn" class="btn btn-primary">重新开始</button>
+                <div class="score-board">
+                    <h3>比分统计</h3>
+                    <div class="score-item">
+                        <span class="player-name">黑棋:</span>
+                        <span id="blackScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="player-name">白棋:</span>
+                        <span id="whiteScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>使用鼠标点击棋盘位置放置棋子，先连成五子者获胜！</p>
+        </footer>
+    </div>
+
+    <!-- 游戏结束弹窗 -->
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="winnerMessage">游戏结束！</h2>
+            <div class="modal-buttons">
+                <button id="playAgainBtn" class="btn btn-success">再玩一局</button>
+                <button id="closeModalBtn" class="btn btn-secondary">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
