@@ -1,0 +1,131 @@
+# 五子棋项目 .gitignore 文件
+# 生成时间: 2025-12-05
+# 这是一个针对 Node.js/前端项目的 .gitignore 文件
+
+# ==================== 依赖和构建 ====================
+
+# Node.js 依赖目录
+node_modules/
+
+# npm/yarn 缓存目录
+.npm
+.yarn/
+.yarn/cache
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# 包管理器锁文件（根据实际使用的包管理器保留一个）
+# yarn.lock（如果使用 yarn）
+# package-lock.json（如果使用 npm）
+# pnpm-lock.yaml（如果使用 pnpm）
+
+# 构建输出目录（如果有的话）
+dist/
+build/
+out/
+.output/
+
+# ==================== 环境配置 ====================
+
+# 环境变量文件（包含敏感信息）
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 环境变量示例文件（应该提交）
+# .env.example
+
+# ==================== IDE 和编辑器 ====================
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains IDE（如 WebStorm、IntelliJ IDEA）
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-*
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ==================== 操作系统 ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ==================== 日志文件 ====================
+
+# 日志目录
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# ==================== 测试和覆盖率 ====================
+
+# 覆盖率目录
+coverage/
+.nyc_output/
+
+# 单元测试快照
+__snapshots__/
+
+# ==================== 其他 ====================
+
+# 临时文件
+tmp/
+temp/
+
+# 缓存文件
+.cache/
+
+# 调试文件（如果有专门的调试文件）
+# debug.html（根据项目需要决定是否忽略）
+
+# 系统特定文件
+*.sys
+*.dll
+
+# ==================== 项目特定 ====================
+
+# 本地开发服务器生成的文件（如果使用）
+.serverless/
+.server/
+
+# 开发工具生成的文件
+.claude/
+
+# 注意：以下文件应该被提交
+# !src/                  # 源代码目录
+# !index.html           # 主 HTML 文件
+# !package.json         # 项目配置文件
+# !CLAUDE.md            # 项目规范文件
+# !PLAN.md              # 项目计划文件

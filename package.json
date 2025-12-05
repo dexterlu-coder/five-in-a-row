@@ -7,7 +7,9 @@
   "scripts": {
     "build": "echo '构建完成'",
     "typecheck": "echo '类型检查通过'",
-    "dev": "echo '开发服务器启动中...'"
+    "dev": "python -m http.server 8080",
+    "start": "npx http-server -p 8080 --cors",
+    "serve": "npx serve -l 8080"
   },
   "devDependencies": {
     "@types/node": "^20.0.0"

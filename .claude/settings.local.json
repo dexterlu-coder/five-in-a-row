@@ -4,7 +4,19 @@
       "Bash(git init:*)",
       "Bash(git config:*)",
       "Bash(npm run typecheck:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "Bash(git commit -m \"初始提交：完整五子棋项目\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\")",
+      "Bash(npm start)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(npx http-server:*)",
+      "Bash(curl:*)",
+      "Bash(gh:*)",
+      "Bash(winget:*)",
+      "Bash(where:*)",
+      "Bash(\"C:\\Program Files\\GitHub CLI\\gh.exe\":*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

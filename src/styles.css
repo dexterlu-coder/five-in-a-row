@@ -73,57 +73,72 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* 棋盘样式 */
+/* 棋盘样式 - 扩大以容纳435px边缘线条 */
 .game-board {
-  display: grid;
-  grid-template-columns: repeat(15, 35px);
-  grid-template-rows: repeat(15, 35px);
-  gap: 0;
+  width: 450px; /* 450px确保能容纳435px边缘线条 */
+  height: 450px; /* 正方形棋盘 */
   background: #deb887; /* 棋盘背景色 */
-  padding: 0;
-  border: 3px solid #8b7355;
+  /* 移除边框以避免覆盖边缘点击区域 */
   border-radius: 10px;
-  position: relative;
+  position: relative; /* 为绝对定位创建参照 */
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* 棋盘格子 */
+/* 棋盘网格线 - 由JavaScript动态生成，每条线两端裁剪半个格子，边缘线条加粗 */
+.board-line {
+  position: absolute;
+  background-color: #8b7355;
+  pointer-events: none; /* 确保线条不干扰点击 */
+  z-index: 1; /* 在棋盘背景之上，在棋子之下 */
+}
+
+.board-line-horizontal {
+  height: 1px; /* 默认内部线条宽度 */
+  width: 420px; /* 两端各裁剪15px后：435px - 15px = 420px */
+}
+
+.board-line-vertical {
+  width: 1px; /* 默认内部线条宽度 */
+  height: 420px; /* 两端各裁剪15px后：435px - 15px = 420px */
+}
+
+/* 边缘线条加粗到5px */
+.board-line-horizontal.edge-line {
+  height: 5px;
+}
+
+.board-line-vertical.edge-line {
+  width: 5px;
+}
+
+/* 交叉��点击区域 - 透明但可点击 */
 .cell {
-  background: #f5deb3; /* 更浅的木纹色，增强对比度 */
-  border-right: 2px solid #8b7355; /* 加粗边框，增强可见性 */
-  border-bottom: 2px solid #8b7355;
-  border-top: 1px solid #a08c5f; /* 添加上边框 */
-  border-left: 1px solid #a08c5f; /* 添加左边框 */
+  position: absolute;
+  width: 30px; /* 与间距一致 */
+  height: 30px;
   cursor: pointer;
-  position: relative;
+  background: transparent;
   transition: background-color 0.2s ease;
-  box-sizing: border-box;
-}
-
-/* 右边和下边的格子不显示边框 */
-.cell:nth-child(15n) {
-  border-right: none;
-}
-
-.cell:nth-last-child(-n+15) {
-  border-bottom: none;
+  z-index: 2; /* 在线之上，便于点击 */
 }
 
 .cell:hover {
-  background: #f0e68c;
+  background-color: rgba(240, 230, 140, 0.5); /* hover效果 */
 }
 
-/* 棋子样式 */
+/* 棋子样式 - 回到格子中心（现在的交叉点） */
 .piece {
-  width: 85%;
-  height: 85%;
+  width: 24px; /* 美观大小 */
+  height: 24px;
   border-radius: 50%;
   position: absolute;
+  /* 回到格子中心，也就是现在的交叉点 */
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
   animation: placePiece 0.3s ease-out;
+  z-index: 10; /* 确保棋子在最上层 */
 }
 
 /* 棋子放置动画 */
@@ -327,15 +342,15 @@ body {
   }
 
   .game-board {
-    grid-template-columns: repeat(15, 25px);
-    grid-template-rows: repeat(15, 25px);
+    grid-template-columns: repeat(15, 20px);
+    grid-template-rows: repeat(15, 20px);
   }
 }
 
 @media (max-width: 640px) {
   .game-board {
-    grid-template-columns: repeat(15, 18px);
-    grid-template-rows: repeat(15, 18px);
+    grid-template-columns: repeat(15, 15px);
+    grid-template-rows: repeat(15, 15px);
   }
 
   .header h1 {

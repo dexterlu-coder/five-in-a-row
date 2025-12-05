@@ -16,7 +16,6 @@ class GameUI {
    * 初始化DOM元素
    */
   initElements() {
-    console.log('开始初始化DOM元素...'); // 调试信息
     this.boardElement = document.getElementById('gameBoard');
     this.currentPlayerElement = document.getElementById('currentPlayer');
     this.gameStatusElement = document.getElementById('gameStatus');
@@ -27,98 +26,130 @@ class GameUI {
     this.winnerMessage = document.getElementById('winnerMessage');
     this.playAgainBtn = document.getElementById('playAgainBtn');
     this.closeModalBtn = document.getElementById('closeModalBtn');
-
-    // 验证关键元素是否获取成功
-    if (!this.boardElement) {
-      console.error('无法获取棋盘元素 #gameBoard');
-      return;
-    }
-    console.log('DOM元素初始化完成');
   }
 
   /**
-   * 初始化棋盘UI
+   * 初始化棋盘UI - 基于交叉点的绝对定位
    */
   initBoard() {
-    console.log('开始初始化棋盘UI...'); // 调试信息
+    console.log('开始初始化交叉点棋盘UI...'); // 调试信息
     this.boardElement.innerHTML = ''; // 清空棋盘
 
-    let cellCount = 0; // 计数器
-    // 创建15x15的格子
+    const spacing = 30; // 交叉点间距
+    const boardSize = 450; // 棋盘尺寸
+    const lineLength = 420; // 线条长度：两端各裁剪15px后，435px - 15px = 420px
+    const startPos = 15; // 起点位置（第一条线的位置）
+    const endPos = 435; // 终点位置（最后一条线的位置）
+
+    let lineCount = 0; // 线条计数器
+    let pointCount = 0; // 交叉点计数器
+
+    // 第一步：创建棋盘网格线
+    console.log('开始创建棋盘网格线...');
+
+    // 创建15条横线
+    for (let i = 0; i < this.game.boardSize; i++) {
+      const position = startPos + i * spacing; // 15, 45, 75, ..., 435px
+      const isEdgeLine = position === startPos || position === endPos; // 判断是否为边缘线条
+
+      const horizontalLine = document.createElement('div');
+      horizontalLine.className = 'board-line board-line-horizontal';
+      if (isEdgeLine) {
+        horizontalLine.classList.add('edge-line');
+      }
+
+      // 横线定位：左端15px，上端在position位置
+      // 注意：横线是水平线，height表示线条粗细，width表示长度
+      horizontalLine.style.left = `${startPos}px`;
+      horizontalLine.style.top = `${position}px`;
+
+      // 横线居中：由于线条有高度（1px或5px），需要向上偏移一半高度使其居中于position
+      const lineThickness = isEdgeLine ? 5 : 1;
+      horizontalLine.style.transform = `translateY(-${lineThickness / 2}px)`;
+
+      this.boardElement.appendChild(horizontalLine);
+      lineCount++;
+    }
+
+    // 创建15条竖线
+    for (let i = 0; i < this.game.boardSize; i++) {
+      const position = startPos + i * spacing; // 15, 45, 75, ..., 435px
+      const isEdgeLine = position === startPos || position === endPos; // 判断是否为边缘线条
+
+      const verticalLine = document.createElement('div');
+      verticalLine.className = 'board-line board-line-vertical';
+      if (isEdgeLine) {
+        verticalLine.classList.add('edge-line');
+      }
+
+      // 竖线定位：上端15px，左端在position位置
+      // 注意：竖线是垂直线，width表示线条粗细，height表示长度
+      verticalLine.style.left = `${position}px`;
+      verticalLine.style.top = `${startPos}px`;
+
+      // 竖线居中：由于线条有宽度（1px或5px），需要向左偏移一半宽度使其居中于position
+      const lineThickness = isEdgeLine ? 5 : 1;
+      verticalLine.style.transform = `translateX(-${lineThickness / 2}px)`;
+
+      this.boardElement.appendChild(verticalLine);
+      lineCount++;
+    }
+
+    console.log(`棋盘网格线创建完成，共创建 ${lineCount} 条线（${this.game.boardSize}横${this.game.boardSize}竖）`);
+
+    // 第二步：创建15x15的交叉点（0-14）
     for (let row = 0; row < this.game.boardSize; row++) {
       for (let col = 0; col < this.game.boardSize; col++) {
         const cell = document.createElement('div');
         cell.className = 'cell';
         cell.dataset.row = row; // 存储行索引
         cell.dataset.col = col; // 存储列索引
+
+        // 绝对定位到交叉点坐标
+        cell.style.left = `${col * spacing}px`;
+        cell.style.top = `${row * spacing}px`;
+
         this.boardElement.appendChild(cell);
-        cellCount++;
+        pointCount++;
       }
     }
-    console.log(`棋盘初始化完成，共创建 ${cellCount} 个格子`);
+    console.log(`交叉点创建完成，共创建 ${pointCount} 个交叉点，间距${spacing}px`);
+    console.log('棋盘UI初始化完成');
   }
 
   /**
    * 绑定事件处理器
    */
   bindEvents() {
-    console.log('开始绑定事件处理器...'); // 调试信息
-
     // 棋盘点击事件
-    if (this.boardElement) {
-      this.boardElement.addEventListener('click', (e) => {
-        console.log('棋盘被点击，目标元素:', e.target.classList); // 调试信息
-        if (e.target.classList.contains('cell')) {
-          this.handleCellClick(e.target);
-        } else {
-          console.log('点击的��是格子元素');
-        }
-      });
-      console.log('棋盘点击事件绑定成功');
-    } else {
-      console.error('棋盘元素不存在，无法绑定事件');
-    }
+    this.boardElement.addEventListener('click', (e) => {
+      if (e.target.classList.contains('cell')) {
+        this.handleCellClick(e.target);
+      }
+    });
 
     // 重新开始按钮
-    if (this.resetBtn) {
-      this.resetBtn.addEventListener('click', () => {
-        console.log('重新开始按钮被点击'); // 调试信息
-        this.resetGame();
-      });
-      console.log('重新开始按钮事件绑定成功');
-    }
+    this.resetBtn.addEventListener('click', () => {
+      this.resetGame();
+    });
 
     // 再玩一局按钮
-    if (this.playAgainBtn) {
-      this.playAgainBtn.addEventListener('click', () => {
-        console.log('再玩一局按钮被点击'); // 调试信息
-        this.hideModal();
-        this.resetGame();
-      });
-      console.log('再玩一局按钮事件绑定成功');
-    }
+    this.playAgainBtn.addEventListener('click', () => {
+      this.hideModal();
+      this.resetGame();
+    });
 
     // 关闭模态框按钮
-    if (this.closeModalBtn) {
-      this.closeModalBtn.addEventListener('click', () => {
-        console.log('关闭模态框按钮被点击'); // 调试信息
-        this.hideModal();
-      });
-      console.log('关闭模态框按钮事件绑定成功');
-    }
+    this.closeModalBtn.addEventListener('click', () => {
+      this.hideModal();
+    });
 
     // 点击模态框背景关闭
-    if (this.modal) {
-      this.modal.addEventListener('click', (e) => {
-        if (e.target === this.modal) {
-          console.log('模态框背景被点击'); // 调试信息
-          this.hideModal();
-        }
-      });
-      console.log('模态框背景点击事件绑定成功');
-    }
-
-    console.log('所有事件绑定完成');
+    this.modal.addEventListener('click', (e) => {
+      if (e.target === this.modal) {
+        this.hideModal();
+      }
+    });
   }
 
   /**
@@ -142,14 +173,26 @@ class GameUI {
   }
 
   /**
-   * 渲染棋子
-   * @param {HTMLElement} cell - 格子元素
+   * 渲染棋子 - 交叉点定位
+   * @param {HTMLElement} cell - 格子元素（交叉点区域）
    * @param {number} player - 玩家编号 (1: 黑棋, 2: 白棋)
    */
   renderPiece(cell, player) {
+    // 先检查格子是否已有棋子
+    if (cell.querySelector('.piece')) {
+      return; // 已有棋子，不再重复添加
+    }
+
     const piece = document.createElement('div');
     piece.className = `piece ${player === 1 ? 'black' : 'white'}`;
+
+    // 棋子精确放置在交叉点（格子中心）
     cell.appendChild(piece);
+
+    // 添加调试信息
+    const row = parseInt(cell.dataset.row);
+    const col = parseInt(cell.dataset.col);
+    console.log(`棋子已放置: ${player === 1 ? '黑棋' : '白棋'} 在交叉点(${row}, ${col})`);
   }
 
   /**
