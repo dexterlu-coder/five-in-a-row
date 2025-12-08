@@ -73,14 +73,16 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* 棋盘样式 - 扩大以容纳435px边缘线条 */
+/* 棋盘样式 - 使用CSS Grid布局实现响应式 */
 .game-board {
-  width: 450px; /* 450px确保能容纳435px边缘线条 */
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  width: 450px; /* 默认尺寸 */
   height: 450px; /* 正方形棋盘 */
   background: #deb887; /* 棋盘背景色 */
-  /* 移除边框以避免覆盖边缘点击区域 */
   border-radius: 10px;
-  position: relative; /* 为绝对定位创建参照 */
+  position: relative; /* 为绝对定位的线条和棋子创建参照 */
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
@@ -342,15 +344,15 @@ body {
   }
 
   .game-board {
-    grid-template-columns: repeat(15, 20px);
-    grid-template-rows: repeat(15, 20px);
+    width: 400px;
+    height: 400px;
   }
 }
 
 @media (max-width: 640px) {
   .game-board {
-    grid-template-columns: repeat(15, 15px);
-    grid-template-rows: repeat(15, 15px);
+    width: 300px;
+    height: 300px;
   }
 
   .header h1 {

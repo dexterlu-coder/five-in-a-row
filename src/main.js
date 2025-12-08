@@ -32,7 +32,6 @@ class GameUI {
    * 初始化棋盘UI - 基于交叉点的绝对定位
    */
   initBoard() {
-    console.log('开始初始化交叉点棋盘UI...'); // 调试信息
     this.boardElement.innerHTML = ''; // 清空棋盘
 
     const spacing = 30; // 交叉点间距
@@ -45,7 +44,6 @@ class GameUI {
     let pointCount = 0; // 交叉点计数器
 
     // 第一步：创建棋盘网格线
-    console.log('开始创建棋盘网格线...');
 
     // 创建15条横线
     for (let i = 0; i < this.game.boardSize; i++) {
@@ -95,15 +93,14 @@ class GameUI {
       lineCount++;
     }
 
-    console.log(`棋盘网格线创建完成，共创建 ${lineCount} 条线（${this.game.boardSize}横${this.game.boardSize}竖）`);
 
     // 第二步：创建15x15的交叉点（0-14）
     for (let row = 0; row < this.game.boardSize; row++) {
       for (let col = 0; col < this.game.boardSize; col++) {
         const cell = document.createElement('div');
         cell.className = 'cell';
-        cell.dataset.row = row; // 存储行索引
-        cell.dataset.col = col; // 存储列索引
+        cell.dataset.row = row.toString(); // 存储行索引
+        cell.dataset.col = col.toString(); // 存储列索引
 
         // 绝对定位到交叉点坐标
         cell.style.left = `${col * spacing}px`;
@@ -113,8 +110,6 @@ class GameUI {
         pointCount++;
       }
     }
-    console.log(`交叉点创建完成，共创建 ${pointCount} 个交叉点，间距${spacing}px`);
-    console.log('棋盘UI初始化完成');
   }
 
   /**
@@ -123,8 +118,9 @@ class GameUI {
   bindEvents() {
     // 棋盘点击事件
     this.boardElement.addEventListener('click', (e) => {
-      if (e.target.classList.contains('cell')) {
-        this.handleCellClick(e.target);
+      const target = e.target;
+      if (target instanceof HTMLElement && target.classList.contains('cell')) {
+        this.handleCellClick(target);
       }
     });
 
@@ -189,10 +185,6 @@ class GameUI {
     // 棋子精确放置在交叉点（格子中心）
     cell.appendChild(piece);
 
-    // 添加调试信息
-    const row = parseInt(cell.dataset.row);
-    const col = parseInt(cell.dataset.col);
-    console.log(`棋子已放置: ${player === 1 ? '黑棋' : '白棋'} 在交叉点(${row}, ${col})`);
   }
 
   /**
@@ -210,8 +202,8 @@ class GameUI {
     }
 
     // 更新比分
-    this.blackScoreElement.textContent = this.blackScore;
-    this.whiteScoreElement.textContent = this.whiteScore;
+    this.blackScoreElement.textContent = this.blackScore.toString();
+    this.whiteScoreElement.textContent = this.whiteScore.toString();
   }
 
   /**
@@ -269,3 +261,6 @@ class GameUI {
 document.addEventListener('DOMContentLoaded', () => {
   new GameUI();
 });
+
+// 导出GameUI类用于测试
+export { GameUI };
