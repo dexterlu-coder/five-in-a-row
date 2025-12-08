@@ -144,6 +144,9 @@ export class Gomoku {
    * @returns {string|null} 获胜者名称
    */
   getWinnerName() {
+    if (this.winner === null) {
+      return null;
+    }
     if (this.winner === 0) {
       return '平局';
     }
